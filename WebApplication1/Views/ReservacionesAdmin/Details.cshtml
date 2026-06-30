@@ -1,0 +1,28 @@
+﻿@model WebApplication1.Models.Reservacione
+
+@{
+    ViewData["Title"] = "Detalle de reservación";
+}
+
+<h1 class="mb-4">Detalle de reservación</h1>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+
+        <p><strong>ID:</strong> @Model.Id</p>
+        <p><strong>Cliente:</strong> @Model.NombreDeLaPersona</p>
+        <p><strong>Identificación:</strong> @Model.Identificacion</p>
+        <p><strong>Teléfono:</strong> @Model.Telefono</p>
+        <p><strong>Correo:</strong> @Model.Correo</p>
+        <p><strong>Dirección:</strong> @Model.Direccion</p>
+        <p><strong>Habitación ID:</strong> @Model.IdHabitacion</p>
+        <p><strong>Entrada:</strong> @Model.FechaInicioReserva.ToShortDateString()</p>
+        <p><strong>Salida:</strong> @Model.FechaFinReserva.ToShortDateString()</p>
+        <p><strong>Total:</strong> ₡@Model.MontoTotal.ToString("N2")</p>
+
+    </div>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary mt-3">
+    Volver
+</a>

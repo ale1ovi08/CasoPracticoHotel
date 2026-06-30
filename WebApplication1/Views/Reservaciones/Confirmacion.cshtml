@@ -1,0 +1,27 @@
+﻿@model WebApplication1.Models.Reservacione
+
+@{
+    ViewData["Title"] = "Confirmación";
+    var habitacion = ViewBag.Habitacion as WebApplication1.Models.Habitacione;
+}
+
+<div class="alert alert-success mt-4">
+    <h2>Reservación realizada correctamente</h2>
+    <p>Su número de reservación es: <strong>@Model.Id</strong></p>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h4>Detalle de reservación</h4>
+
+        <p><strong>Nombre:</strong> @Model.NombreDeLaPersona</p>
+        <p><strong>Habitación:</strong> @habitacion?.NombreDeHabitacion</p>
+        <p><strong>Fecha inicio:</strong> @Model.FechaInicioReserva.ToShortDateString()</p>
+        <p><strong>Fecha fin:</strong> @Model.FechaFinReserva.ToShortDateString()</p>
+        <p><strong>Monto total:</strong> ₡@Model.MontoTotal</p>
+    </div>
+</div>
+
+<a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-3">
+    Volver al inicio
+</a>

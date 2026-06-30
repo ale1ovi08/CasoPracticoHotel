@@ -1,0 +1,72 @@
+﻿@model WebApplication1.Models.Habitacione
+
+@{
+    ViewData["Title"] = "Detalle de Habitación";
+}
+
+<h2>Detalle de Habitación</h2>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Código</th>
+        <td>@Model.CodigoDeHabitacion</td>
+    </tr>
+
+    <tr>
+        <th>Nombre</th>
+        <td>@Model.NombreDeHabitacion</td>
+    </tr>
+
+    <tr>
+        <th>Huéspedes</th>
+        <td>@Model.CantidadDeHuespedesPermitidos</td>
+    </tr>
+
+    <tr>
+        <th>Camas</th>
+        <td>@Model.CantidadDeCamas</td>
+    </tr>
+
+    <tr>
+        <th>Baños</th>
+        <td>@Model.CantidadDeBanos</td>
+    </tr>
+
+    <tr>
+        <th>Ubicación</th>
+        <td>@Model.Ubicacion</td>
+    </tr>
+
+    <tr>
+        <th>Encargado de Limpieza</th>
+        <td>@Model.EncargadoDeLimpieza</td>
+    </tr>
+
+    <tr>
+        <th>Tipo</th>
+        <td>@Model.TipoDeHabitacion</td>
+    </tr>
+
+    <tr>
+        <th>Costo de Limpieza</th>
+        <td>@Model.CostoDeLimpieza</td>
+    </tr>
+
+    <tr>
+        <th>Costo de Reserva</th>
+        <td>@Model.CostoDeReserva</td>
+    </tr>
+
+</table>
+
+<a asp-action="Edit"
+   asp-route-id="@Model.Id"
+   class="btn btn-warning">
+    Editar
+</a>
+
+<a asp-action="Index"
+   class="btn btn-secondary">
+    Volver
+</a>

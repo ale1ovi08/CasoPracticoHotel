@@ -1,0 +1,93 @@
+﻿@model WebApplication1.ViewModels.ReservacionFormViewModel
+
+@{
+    ViewData["Title"] = "Reservar habitación";
+}
+
+<h1 class="fw-bold mb-4">Reservar habitación</h1>
+
+<div class="row">
+    <div class="col-lg-4">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h3>@Model.Habitacion.NombreDeHabitacion</h3>
+
+                <p><strong>Código:</strong> @Model.Habitacion.CodigoDeHabitacion</p>
+                <p><strong>Ubicación:</strong> @Model.Habitacion.Ubicacion</p>
+                <p><strong>Capacidad:</strong> @Model.Habitacion.CantidadDeHuespedesPermitidos huéspedes</p>
+                <p><strong>Costo por noche:</strong> ₡@Model.Habitacion.CostoDeReserva</p>
+                <p><strong>Costo limpieza:</strong> ₡@Model.Habitacion.CostoDeLimpieza</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <input asp-for="Reservacion.IdHabitacion" type="hidden" value="@Model.Habitacion.Id" />
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Nombre completo</label>
+                    <input asp-for="Reservacion.NombreDeLaPersona" class="form-control" />
+                    <span asp-validation-for="Reservacion.NombreDeLaPersona" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Identificación</label>
+                    <input asp-for="Reservacion.Identificacion" class="form-control" />
+                    <span asp-validation-for="Reservacion.Identificacion" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Teléfono</label>
+                    <input asp-for="Reservacion.Telefono" class="form-control" />
+                    <span asp-validation-for="Reservacion.Telefono" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Correo</label>
+                    <input asp-for="Reservacion.Correo" class="form-control" />
+                    <span asp-validation-for="Reservacion.Correo" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Fecha nacimiento</label>
+                    <input asp-for="Reservacion.FechaNacimiento" type="date" class="form-control" />
+                    <span asp-validation-for="Reservacion.FechaNacimiento" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Dirección</label>
+                    <input asp-for="Reservacion.Direccion" class="form-control" />
+                    <span asp-validation-for="Reservacion.Direccion" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Fecha ingreso</label>
+                    <input asp-for="Reservacion.FechaInicioReserva" type="date" class="form-control" />
+                    <span asp-validation-for="Reservacion.FechaInicioReserva" class="text-danger"></span>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Fecha salida</label>
+                    <input asp-for="Reservacion.FechaFinReserva" type="date" class="form-control" />
+                    <span asp-validation-for="Reservacion.FechaFinReserva" class="text-danger"></span>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Confirmar reservación
+            </button>
+
+            <a asp-controller="Habitaciones" asp-action="Index" class="btn btn-secondary">
+                Volver
+            </a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

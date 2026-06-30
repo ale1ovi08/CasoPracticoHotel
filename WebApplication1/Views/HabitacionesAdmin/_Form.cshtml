@@ -1,0 +1,78 @@
+﻿@model WebApplication1.Models.Habitacione
+
+<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+<input type="hidden" asp-for="Id" />
+
+<div class="row">
+
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Nombre de habitación</label>
+        <input asp-for="NombreDeHabitacion" class="form-control" />
+        <span asp-validation-for="NombreDeHabitacion" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Ubicación</label>
+        <input asp-for="Ubicacion" class="form-control" />
+        <span asp-validation-for="Ubicacion" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <label class="form-label">Cantidad de huéspedes</label>
+        <input asp-for="CantidadDeHuespedesPermitidos" class="form-control" />
+        <span asp-validation-for="CantidadDeHuespedesPermitidos" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <label class="form-label">Cantidad de camas</label>
+        <input asp-for="CantidadDeCamas" class="form-control" />
+        <span asp-validation-for="CantidadDeCamas" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-4 mb-3">
+        <label class="form-label">Cantidad de baños</label>
+        <input asp-for="CantidadDeBanos" class="form-control" />
+        <span asp-validation-for="CantidadDeBanos" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Encargado de limpieza</label>
+        <input asp-for="EncargadoDeLimpieza" class="form-control" />
+        <span asp-validation-for="EncargadoDeLimpieza" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Tipo de habitación</label>
+        <select asp-for="TipoDeHabitacion" class="form-select">
+            <option value="1">Junior</option>
+            <option value="2">Superior</option>
+            <option value="3">Suite</option>
+        </select>
+        <span asp-validation-for="TipoDeHabitacion" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Costo de limpieza</label>
+        <input asp-for="CostoDeLimpieza" class="form-control" />
+        <span asp-validation-for="CostoDeLimpieza" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-6 mb-3">
+        <label class="form-label">Costo de reserva por día</label>
+        <input asp-for="CostoDeReserva" class="form-control" />
+        <span asp-validation-for="CostoDeReserva" class="text-danger"></span>
+    </div>
+
+    <div class="col-md-12 mb-3">
+        <label class="form-label">Estado de la habitación</label>
+
+        <select asp-for="Estado" class="form-select">
+            <option value="true">Activa</option>
+            <option value="false">Inactiva</option>
+        </select>
+
+        <span asp-validation-for="Estado" class="text-danger"></span>
+    </div>
+
+</div>

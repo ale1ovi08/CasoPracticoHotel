@@ -1,0 +1,86 @@
+﻿@model WebApplication1.Models.Reservacione
+
+@{
+    ViewData["Title"] = "Resultado de la reservación";
+
+    var habitacion = ViewBag.Habitacion as WebApplication1.Models.Habitacione;
+}
+
+<div class="text-center mb-5">
+    <h1 class="fw-bold">Detalle de la reservación</h1>
+    <p class="text-muted">
+        Información de la reservación encontrada.
+    </p>
+</div>
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+                <strong>Número de reservación:</strong><br />
+                @Model.Id
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <strong>Cliente:</strong><br />
+                @Model.NombreDeLaPersona
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <strong>Identificación:</strong><br />
+                @Model.Identificacion
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <strong>Teléfono:</strong><br />
+                @Model.Telefono
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <strong>Correo:</strong><br />
+                @Model.Correo
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <strong>Habitación:</strong><br />
+                @(habitacion?.NombreDeHabitacion ?? "No disponible")
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <strong>Fecha de ingreso:</strong><br />
+                @Model.FechaInicioReserva.ToShortDateString()
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <strong>Fecha de salida:</strong><br />
+                @Model.FechaFinReserva.ToShortDateString()
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <strong>Monto total:</strong><br />
+                ₡@Model.MontoTotal.ToString("N2")
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="mt-4">
+
+    <a asp-action="Buscar"
+       class="btn btn-secondary">
+        Buscar otra reservación
+    </a>
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-primary">
+        Inicio
+    </a>
+
+</div>
